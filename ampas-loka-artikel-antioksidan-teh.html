@@ -948,13 +948,21 @@ html { scroll-padding-top: 64px; }
 .cs-issue.on { background: #fdecef; border-color: #d6455d; color: #b3203a; }
 .cs-issue.hide { display: none; }
 @media (max-width: 560px) { .cs-pick { grid-template-columns: repeat(2, 1fr); } }
-    </style>
+    
+.footer-credit { max-width: 1200px; margin: 14px auto 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 13px; line-height: 1.7; color: #a9bdb2; }
+.footer-credit p { margin: 0; }
+
+.top-credit { background: var(--footer-bottom-bg, #14281E); color: #e4ece7; }
+.top-credit-inner { max-width: 1200px; margin: 0 auto; padding: 11px 20px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.5; }
+@media (max-width: 560px) { .top-credit-inner { font-size: 11.5px; letter-spacing: 0.12em; } }
+</style>
 </head>
 <body>
 
     <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- Header -->
+    <div class="top-credit" role="note"><div class="top-credit-inner">Ampas Loka &middot; Rakae Eka Daneswari (062502019)</div></div>
     <header class="site-header">
         <div class="nav-bar-wrapper">
             <nav class="nav-bar">
@@ -1072,6 +1080,10 @@ html { scroll-padding-top: 64px; }
         <div class="footer-bottom">
             <div class="footer-bottom-inner">
                 <p>&copy; 2026 Ampas Loka - Kebaikan Alam Dari Sisa Seduhan. All Rights Reserved.</p>
+            </div>
+            <div class="footer-credit">
+                <p>Rakae Eka Daneswari &copy; 2026 Ampas Loka</p>
+                <p>062502019 &middot; Digital Business Capstone Project 2026</p>
             </div>
         </div>
     </footer>
