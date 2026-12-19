@@ -939,6 +939,29 @@ html { scroll-padding-top: 64px; }
 .top-credit { background: var(--footer-bottom-bg, #14281E); color: #e4ece7; }
 .top-credit-inner { max-width: 1200px; margin: 0 auto; padding: 11px 20px; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; line-height: 1.5; }
 @media (max-width: 560px) { .top-credit-inner { font-size: 11.5px; letter-spacing: 0.12em; } }
+
+/* ===== Header di HP: menu hamburger ===== */
+.nav-toggle { display: none; }
+@media (max-width: 800px) {
+    .nav-bar { flex-wrap: wrap; padding: 0 16px; }
+    .nav-toggle { display: inline-flex; align-items: center; gap: 12px; order: 1; padding: 13px 4px 13px 0; background: none; border: 0; color: var(--white); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .nav-toggle:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 2px; }
+    .nav-bars, .nav-bars::before, .nav-bars::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s, background .2s; }
+    .nav-bars { position: relative; }
+    .nav-bars::before, .nav-bars::after { content: ""; position: absolute; left: 0; }
+    .nav-bars::before { top: -6px; }
+    .nav-bars::after { top: 6px; }
+    .nav-bar.menu-open .nav-bars { background: transparent; }
+    .nav-bar.menu-open .nav-bars::before { transform: translateY(6px) rotate(45deg); }
+    .nav-bar.menu-open .nav-bars::after { transform: translateY(-6px) rotate(-45deg); }
+    .mini-cart-wrapper { order: 2; margin-left: auto; }
+    .main-menu { order: 3; width: 100%; display: none; flex-direction: column; flex-wrap: nowrap; padding: 4px 0 12px; border-top: 1px solid rgba(255,255,255,0.14); }
+    .nav-bar.menu-open .main-menu { display: flex; }
+    .main-menu li a { padding: 13px 8px; border-radius: 8px; font-size: 15px; }
+    .main-menu a::after { left: 8px; right: auto; width: 26px; bottom: 7px; }
+    .top-credit-inner { padding: 9px 16px; font-size: clamp(9.5px, 2.65vw, 11.5px); letter-spacing: 0.07em; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-bars, .nav-bars::before, .nav-bars::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -1138,6 +1161,7 @@ html { scroll-padding-top: 64px; }
                     <li><a href="ampas-loka-tentang-kami.html">Tentang Kami</a></li>
                     <li><a href="ampas-loka-joint-partner.html">Joint Partner (Setor Ampas)</a></li>
                     <li><a href="ampas-loka-artikel.html">Artikel &amp; Edukasi</a></li>
+                    <li><a href="ampas-loka-kontak.html">Kontak</a></li>
                 </ul>
             </div>
 
@@ -1772,5 +1796,24 @@ html { scroll-padding-top: 64px; }
             });
         })();
     </script>
+<script>
+/* Menu hamburger untuk layar kecil */
+(function () {
+    var bar = document.querySelector('.nav-bar'), menu = bar && bar.querySelector('.main-menu');
+    if (!bar || !menu) return;
+    menu.id = menu.id || 'main-menu';
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'nav-toggle'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', menu.id);
+    btn.innerHTML = '<span class="nav-bars" aria-hidden="true"></span><span>Menu</span>';
+    bar.insertBefore(btn, bar.firstChild);
+    function set(open) { bar.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function () { set(!bar.classList.contains('menu-open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', function (e) { if (bar.classList.contains('menu-open') && !bar.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('menu-open')) { set(false); btn.focus(); } });
+    var mq = window.matchMedia('(min-width: 801px)');
+    (mq.addEventListener ? mq.addEventListener('change', function (e) { if (e.matches) set(false); }) : mq.addListener(function (e) { if (e.matches) set(false); }));
+})();
+</script>
 </body>
 </html>

@@ -1027,6 +1027,50 @@ button.kt-channel:hover { border-color: #b3261e; box-shadow: 0 6px 18px rgba(179
 .kt-svc .ic { font-size: 18px; color: var(--brand-green); }
 @media (max-width: 560px) { .kt-tab { font-size: 13px; padding: 10px 6px; } }
 @media (prefers-reduced-motion: reduce) { .kt-svc { transition: none; } }
+
+/* ===== Header di HP: menu hamburger ===== */
+.nav-toggle { display: none; }
+@media (max-width: 800px) {
+    .nav-bar { flex-wrap: wrap; padding: 0 16px; }
+    .nav-toggle { display: inline-flex; align-items: center; gap: 12px; order: 1; padding: 13px 4px 13px 0; background: none; border: 0; color: var(--white); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .nav-toggle:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 2px; }
+    .nav-bars, .nav-bars::before, .nav-bars::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s, background .2s; }
+    .nav-bars { position: relative; }
+    .nav-bars::before, .nav-bars::after { content: ""; position: absolute; left: 0; }
+    .nav-bars::before { top: -6px; }
+    .nav-bars::after { top: 6px; }
+    .nav-bar.menu-open .nav-bars { background: transparent; }
+    .nav-bar.menu-open .nav-bars::before { transform: translateY(6px) rotate(45deg); }
+    .nav-bar.menu-open .nav-bars::after { transform: translateY(-6px) rotate(-45deg); }
+    .mini-cart-wrapper { order: 2; margin-left: auto; }
+    .main-menu { order: 3; width: 100%; display: none; flex-direction: column; flex-wrap: nowrap; padding: 4px 0 12px; border-top: 1px solid rgba(255,255,255,0.14); }
+    .nav-bar.menu-open .main-menu { display: flex; }
+    .main-menu li a { padding: 13px 8px; border-radius: 8px; font-size: 15px; }
+    .main-menu a::after { left: 8px; right: auto; width: 26px; bottom: 7px; }
+    .top-credit-inner { padding: 9px 16px; font-size: clamp(9.5px, 2.65vw, 11.5px); letter-spacing: 0.07em; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-bars, .nav-bars::before, .nav-bars::after { transition: none; } }
+
+/* ===== Kolom kontak bagian bawah ===== */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.kb { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; margin: 24px 0 64px; padding-top: 52px; border-top: 1px solid var(--border-color); align-items: start; }
+.kb-intro h2 { font-size: 30px; line-height: 1.25; color: var(--brand-green-dark); font-weight: 800; margin-bottom: 14px; }
+.kb-intro p { font-size: 16px; line-height: 1.7; color: #3b3b3b; margin-bottom: 18px; max-width: 460px; }
+.kb-intro a { color: var(--brand-green); font-weight: 700; white-space: nowrap; }
+.kb-field { margin-bottom: 16px; }
+.kb-field input, .kb-field textarea { display: block; width: 100%; padding: 16px 18px; border: 1px solid #cfc9be; border-radius: 2px; background: var(--white); font: inherit; font-size: 16px; color: var(--text-dark); outline: none; transition: border-color .2s, box-shadow .2s; }
+.kb-field textarea { min-height: 150px; resize: vertical; }
+.kb-field input::placeholder, .kb-field textarea::placeholder { color: #8d8d8d; }
+.kb-field input:focus, .kb-field textarea:focus { border-color: var(--brand-green); box-shadow: 0 0 0 3px rgba(46,90,68,0.14); }
+.kb-field.bad input, .kb-field.bad textarea { border-color: #c0392b; }
+.kb-field.bad .kt-err { display: block; }
+.kb-subject { border: 0; margin: 22px 0 18px; padding: 0; }
+.kb-subject legend { font-size: 16px; color: #3b3b3b; margin-bottom: 10px; padding: 0; }
+.kb-subject label { display: flex; align-items: center; gap: 12px; padding: 7px 0; font-size: 16px; cursor: pointer; }
+.kb-subject input { width: 18px; height: 18px; accent-color: var(--brand-green); flex: none; cursor: pointer; }
+.kb-subject input:focus-visible, .kb-submit:focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 2px; }
+.kb-submit { width: auto; padding: 14px 32px; }
+@media (max-width: 860px) { .kb { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; } .kb-intro h2 { font-size: 25px; } }
 </style>
 </head>
 <body>
@@ -1252,6 +1296,77 @@ button.kt-channel:hover { border-color: #b3261e; box-shadow: 0 6px 18px rgba(179
             </div>
         </section>
 
+        <section class="kb" id="hubungi-kami" aria-labelledby="kb-title">
+            <div class="kb-intro">
+                <h2 id="kb-title">Butuh bantuan atau ingin menyapa?</h2>
+                <p>Halo, Sahabat Ampas Loka! Ada pertanyaan atau masukan? Isi formulir di samping dan pesanmu akan kami terima lewat WhatsApp Admin CS.</p>
+                <p>Butuh jawaban lebih cepat? Chat Admin CS di <a href="https://wa.me/6281226351224" target="_blank" rel="noopener noreferrer">+62 812-2635-1224</a>.</p>
+                <p>Admin CS melayani Senin &ndash; Sabtu, 08.00 &ndash; 20.00 WIB. Pesan di luar jam itu dibalas pada jam layanan berikutnya.</p>
+            </div>
+            <div class="kb-card">
+                <form id="kb-form" novalidate>
+                    <div class="kb-field" data-f="name">
+                        <label class="sr-only" for="kb-name">Nama (wajib)</label>
+                        <input id="kb-name" type="text" autocomplete="name" placeholder="Nama*" aria-required="true">
+                        <span class="kt-err">Nama wajib diisi.</span>
+                    </div>
+                    <div class="kb-field" data-f="email">
+                        <label class="sr-only" for="kb-email">Email (wajib)</label>
+                        <input id="kb-email" type="email" autocomplete="email" placeholder="Email*" aria-required="true">
+                        <span class="kt-err">Isi alamat email yang valid, misalnya nama@email.com.</span>
+                    </div>
+                    <fieldset class="kb-subject">
+                        <legend>Subjek</legend>
+                        <label><input type="checkbox" name="kb-subject" value="Pertanyaan produk"> Pertanyaan produk</label>
+                        <label><input type="checkbox" name="kb-subject" value="Pertanyaan pesanan"> Pertanyaan pesanan</label>
+                        <label><input type="checkbox" name="kb-subject" value="Kerja sama / mitra"> Kerja sama / mitra</label>
+                        <label><input type="checkbox" name="kb-subject" value="Lainnya"> Lainnya (jelaskan di bawah)</label>
+                    </fieldset>
+                    <div class="kb-field" data-f="message">
+                        <label class="sr-only" for="kb-message">Pesan (wajib)</label>
+                        <textarea id="kb-message" maxlength="800" placeholder="Pesan*" aria-required="true"></textarea>
+                        <span class="kt-err">Tulis pesan minimal 10 karakter.</span>
+                    </div>
+                    <button type="submit" class="kt-submit kb-submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Kirim ke WhatsApp</button>
+                    <p class="kt-note">WhatsApp akan terbuka dengan pesan yang sudah terisi. Tekan tombol kirim di WhatsApp agar pesan sampai.</p>
+                </form>
+                <div class="kt-sent" id="kb-sent" role="status" aria-live="polite">
+                    <h3>Pesanmu siap dikirim</h3>
+                    <p>WhatsApp Admin CS sudah dibuka dengan pesanmu. Tekan tombol kirim di WhatsApp agar pesannya sampai. Kalau WhatsApp belum terbuka, pakai tombol di bawah.</p>
+                    <div class="kt-actions">
+                        <a class="kt-btn" id="kb-wa-link" href="https://wa.me/6281226351224" target="_blank" rel="noopener noreferrer">Buka WhatsApp</a>
+                        <button type="button" class="kt-btn alt" id="kb-again">Tulis pesan lain</button>
+                    </div>
+                </div>
+            </div>
+            <script>
+            (function () {
+                var form = document.getElementById('kb-form'); if (!form) return;
+                var sent = document.getElementById('kb-sent');
+                function mark(n, bad) { form.querySelector('[data-f="' + n + '"]').classList.toggle('bad', bad); }
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var name = document.getElementById('kb-name').value.trim(), email = document.getElementById('kb-email').value.trim(), text = document.getElementById('kb-message').value.trim();
+                    var okN = name.length > 0, okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), okM = text.length >= 10;
+                    mark('name', !okN); mark('email', !okE); mark('message', !okM);
+                    if (!(okN && okE && okM)) { var first = form.querySelector('.bad input, .bad textarea'); if (first) first.focus(); return; }
+                    var subj = Array.prototype.map.call(form.querySelectorAll('input[name="kb-subject"]:checked'), function (c) { return c.value; });
+                    var lines = ['Halo Admin Ampas Loka,', ''];
+                    if (subj.length) lines.push('Subjek: ' + subj.join(', '));
+                    lines.push('Nama: ' + name, 'Email: ' + email, '', text);
+                    var url = 'https://wa.me/6281226351224?text=' + encodeURIComponent(lines.join('\n'));
+                    document.getElementById('kb-wa-link').href = url;
+                    form.style.display = 'none'; sent.classList.add('show');
+                    window.open(url, '_blank', 'noopener');
+                });
+                document.getElementById('kb-again').addEventListener('click', function () {
+                    form.reset(); form.querySelectorAll('.bad').forEach(function (x) { x.classList.remove('bad'); });
+                    sent.classList.remove('show'); form.style.display = ''; document.getElementById('kb-name').focus();
+                });
+            })();
+            </script>
+        </section>
+
         <script>
         (function () {
             var WA = '6281226351224';
@@ -1391,6 +1506,7 @@ button.kt-channel:hover { border-color: #b3261e; box-shadow: 0 6px 18px rgba(179
                     <li><a href="ampas-loka-tentang-kami.html">Tentang Kami</a></li>
                     <li><a href="ampas-loka-joint-partner.html">Joint Partner (Setor Ampas)</a></li>
                     <li><a href="ampas-loka-artikel.html">Artikel &amp; Edukasi</a></li>
+                    <li><a href="ampas-loka-kontak.html">Kontak</a></li>
                 </ul>
             </div>
 
@@ -2025,5 +2141,24 @@ button.kt-channel:hover { border-color: #b3261e; box-shadow: 0 6px 18px rgba(179
             });
         })();
     </script>
+<script>
+/* Menu hamburger untuk layar kecil */
+(function () {
+    var bar = document.querySelector('.nav-bar'), menu = bar && bar.querySelector('.main-menu');
+    if (!bar || !menu) return;
+    menu.id = menu.id || 'main-menu';
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'nav-toggle'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', menu.id);
+    btn.innerHTML = '<span class="nav-bars" aria-hidden="true"></span><span>Menu</span>';
+    bar.insertBefore(btn, bar.firstChild);
+    function set(open) { bar.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function () { set(!bar.classList.contains('menu-open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', function (e) { if (bar.classList.contains('menu-open') && !bar.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('menu-open')) { set(false); btn.focus(); } });
+    var mq = window.matchMedia('(min-width: 801px)');
+    (mq.addEventListener ? mq.addEventListener('change', function (e) { if (e.matches) set(false); }) : mq.addListener(function (e) { if (e.matches) set(false); }));
+})();
+</script>
 </body>
 </html>
