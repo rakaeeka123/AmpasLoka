@@ -918,6 +918,15 @@ html { scroll-padding-top: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-bars, .nav-bars::before, .nav-bars::after { transition: none; } }
 </style>
+<style id="cs-gift-css">
+.cs-gift{display:none}
+.cs.gift-mode .cs-gift{display:flex}
+.cs.gift-mode p.cs-gift{display:block}
+.cs.gift-mode [data-f=product]{display:none}
+.cs-gi{font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid var(--border-color);background:var(--white);color:var(--text-dark);cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.cs-gi:hover{transform:translateY(-2px);border-color:var(--brand-green)}
+.cs-gi.on{background:var(--brand-light-green,#eef5f0);border-color:var(--brand-green);color:var(--brand-green)}
+</style>
 </head>
 <body>
 
@@ -1495,7 +1504,9 @@ html { scroll-padding-top: 64px; }
                 { n: 'Sabun berjamur', f: ['bar', 'liquid'] }, { n: 'Sabun berubah warna', f: ['bar', 'liquid'] }, { n: 'Sabun berbau', f: ['bar', 'liquid'] },
                 { n: 'Scrub berubah warna', f: ['scrub'] }, { n: 'Scrub muncul jamur', f: ['scrub'] }, { n: 'Lainnya (jelaskan di pesan)', f: ['*'] }
             ];
-            var KEPERLUAN = ['Pertanyaan', 'Keluhan produk', 'Pesanan & pengiriman', 'Kerja sama', 'Lainnya'];
+            var KEPERLUAN = ['Pertanyaan', 'Keluhan produk', 'Request Gift', 'Pesanan & pengiriman', 'Kerja sama', 'Lainnya'];
+            var GIFTS = ['Coffee Shampoo 250 ml', 'Tea Shampoo 250 ml', 'Coffee Body Lotion 200 ml', 'Tea Body Lotion 200 ml', 'Coffee Soap (batang)', 'Tea Soap (batang)', 'Scrub Coffee', 'Scrub Tea', 'Liquid Coffee Soap 100 ml', 'Liquid Soap Tea 100 ml'];
+            var gifts = [];
             var cs, purpose = KEPERLUAN[0], product = '', ptype = '', issues = [];
             var CHECK = '<svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
             function build() {
@@ -1511,6 +1522,10 @@ html { scroll-padding-top: 64px; }
                     '<button type="button" class="cs-prod other" data-n="' + OTHER + '" data-t="*" aria-pressed="false">' + OTHER + '</button></div><span class="cs-err">Pilih produk yang dikeluhkan.</span></div>' +
                     '<div class="cs-field cs-issues" data-f="issue"><label>Jenis keluhan <small style="font-weight:500;color:var(--text-muted)">(boleh pilih lebih dari satu)</small></label><div class="cs-issue-list" role="group" aria-label="Jenis keluhan">' +
                     ISSUES.map(function (it) { return '<button type="button" class="cs-issue" data-n="' + it.n + '" data-f="' + it.f.join(',') + '" aria-pressed="false">' + it.n + '</button>'; }).join('') + '</div><span class="cs-err">Pilih minimal satu jenis keluhan.</span></div>' +
+                    '<div class="cs-field cs-gift" data-f="gift"><label>Isi gift set <small style="font-weight:500;color:var(--text-muted)">(pilih produk, boleh campur kopi &amp; teh)</small></label><div class="cs-issue-list" role="group" aria-label="Isi gift set">' + GIFTS.map(function (g) { return '<button type="button" class="cs-gi" data-n="' + g + '" aria-pressed="false">' + g + '</button>'; }).join('') + '</div><span class="cs-err">Pilih minimal satu produk untuk gift set.</span></div>' +
+                    '<div class="cs-field cs-gift" data-f="to"><label for="cs-to">Nama penerima <small style="font-weight:500;color:var(--text-muted)">(opsional)</small></label><input id="cs-to" name="to" type="text" placeholder="Untuk siapa hadiahnya?"></div>' +
+                    '<div class="cs-field cs-gift" data-f="card"><label for="cs-card">Tulisan kartu ucapan</label><textarea id="cs-card" name="card" maxlength="200" style="min-height:80px" placeholder="Contoh: Selamat ulang tahun! Semoga selalu sehat dan bahagia."></textarea></div>' +
+                    '<p class="cs-tip cs-gift">Gratis bungkus kado dan kartu ucapan untuk gift set mulai Rp95.000. Admin CS akan konfirmasi total harga dan ongkir lewat WhatsApp.</p>' +
                     '<div class="cs-field" data-f="message"><label for="cs-message">Pesan / detail</label><textarea id="cs-message" name="message" maxlength="800" placeholder="Ceritakan keluhan atau pertanyaanmu selengkap mungkin (kapan diterima, kondisi produk, dan lainnya)"></textarea><span class="cs-err">Tulis pesan minimal 10 karakter.</span><span class="cs-count">0 / 800</span></div>' +
                     '<p class="cs-tip">Setelah WhatsApp terbuka, kirim foto atau video bukti di chat: tampak kemasan, bagian yang rusak, dan label produk. Produk serta jenis keluhan yang kamu pilih di sini sudah ikut tertulis di pesan.</p>' +
                     '<button type="submit" class="cs-submit"><svg class="ic" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Kirim ke WhatsApp CS</button></form></div>' +
@@ -1520,6 +1535,8 @@ html { scroll-padding-top: 64px; }
                     if (e.target === cs || e.target.closest('.cs-x') || e.target.closest('.cs-finish')) { close(); return; }
                     var chip = e.target.closest('.cs-chip');
                     if (chip) { setPurpose(chip.getAttribute('data-v')); return; }
+                    var gi = e.target.closest('.cs-gi');
+                    if (gi) { var gn = gi.getAttribute('data-n'), gx = gifts.indexOf(gn); if (gx > -1) gifts.splice(gx, 1); else gifts.push(gn); gi.classList.toggle('on', gx === -1); gi.setAttribute('aria-pressed', gx === -1 ? 'true' : 'false'); cs.querySelector('[data-f=gift]').classList.remove('err'); return; }
                     var pr = e.target.closest('.cs-prod');
                     if (pr) { setProduct(pr.getAttribute('data-n') === product ? '' : pr.getAttribute('data-n'), pr.getAttribute('data-t')); return; }
                     var is = e.target.closest('.cs-issue');
@@ -1534,6 +1551,7 @@ html { scroll-padding-top: 64px; }
             function setPurpose(p) {
                 purpose = p; cs.querySelectorAll('.cs-chip').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-v') === p); });
                 cs.querySelector('.cs-issues').classList.toggle('show', p === 'Keluhan produk');
+                cs.classList.toggle('gift-mode', p === 'Request Gift');
                 cs.querySelector('[data-f=product]').classList.remove('err');
             }
             function setProduct(name, type) {
@@ -1548,24 +1566,27 @@ html { scroll-padding-top: 64px; }
                 });
             }
             function resetAll() {
-                cs.querySelector('form').reset(); cs.querySelector('.cs-count').textContent = '0 / 800'; issues = [];
+                cs.querySelector('form').reset(); cs.querySelector('.cs-count').textContent = '0 / 800'; issues = []; gifts = [];
+                cs.querySelectorAll('.cs-gi').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
                 cs.querySelectorAll('.cs-issue').forEach(function (b) { b.classList.remove('on', 'hide'); b.setAttribute('aria-pressed', 'false'); });
                 cs.querySelectorAll('.cs-field').forEach(function (f) { f.classList.remove('err'); });
                 setProduct('', ''); setPurpose(KEPERLUAN[0]);
             }
             function submit(e) {
                 e.preventDefault();
-                var f = e.target, v = function (n) { return f.elements[n].value.trim(); }, ok = true, complaint = purpose === 'Keluhan produk';
+                var f = e.target, v = function (n) { return f.elements[n].value.trim(); }, ok = true, complaint = purpose === 'Keluhan produk', gift = purpose === 'Request Gift';
                 function mark(key, bad) { var el = cs.querySelector('[data-f=' + key + ']'); el.classList.toggle('err', bad); if (bad) ok = false; }
                 mark('name', v('name').length < 2);
                 mark('email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')));
                 mark('product', complaint && !product);
                 mark('issue', complaint && issues.length === 0);
-                mark('message', v('message').length < 10);
+                mark('gift', gift && gifts.length === 0);
+                mark('message', !gift && v('message').length < 10);
                 if (!ok) { var first = cs.querySelector('.cs-field.err'); if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
                 var text = 'Halo Admin CS Ampas Loka,\n\n*Keperluan:* ' + purpose + '\n*Nama:* ' + v('name') + '\n*Email:* ' + v('email') +
                     (product ? '\n*Barang:* ' + product : '') + (complaint && issues.length ? '\n*Jenis keluhan:* ' + issues.join(', ') : '') +
-                    '\n\n*Pesan:*\n' + v('message') + (complaint ? '\n\n(Foto/video bukti akan saya kirim di chat ini.)' : '');
+                    (gift ? '\n*Isi gift set:* ' + gifts.join(', ') + (v('to') ? '\n*Untuk:* ' + v('to') : '') + (v('card') ? '\n*Kartu ucapan:* "' + v('card') + '"' : '') + '\n*Layanan:* Gratis bungkus kado & kartu ucapan (gift set mulai Rp95.000)' : '') +
+                    (v('message') ? '\n\n*Pesan:*\n' + v('message') : '') + (complaint ? '\n\n(Foto/video bukti akan saya kirim di chat ini.)' : '');
                 var url = 'https://wa.me/' + CS_WA + '?text=' + encodeURIComponent(text);
                 cs.querySelector('.cs-wa').href = url; cs.classList.add('sent'); window.open(url, '_blank', 'noopener');
             }
